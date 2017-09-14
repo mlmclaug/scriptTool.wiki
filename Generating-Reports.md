@@ -33,7 +33,14 @@ For example:
 		lpp = 55
 		cpl = 80
 	}
-Note the use off the closure in the heading ({"Page " + delegate.pgno}) to get access to the rpt's pgno property.  
+Note the use of the closure in the heading ({"Page " + delegate.pgno}) to get access to the rpt's pgno property.  
+
+To disable paging, set the lpp property to 0 for continuous output.
+
+Also, it can be convenient to set the page width after defining the columns as follows:
+
+	rpt.cpl=rpt.colHeaders.sum {it.width}
+
 
 ### Defining the Report Columns ###
 
