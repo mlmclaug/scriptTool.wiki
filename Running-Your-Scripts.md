@@ -29,8 +29,6 @@ dbc = the database connection information such as the following:
 a  b c = If provided will be used as responses to Input values that would 
                 otherwise be prompted for. Resolved in the order that the prompts are issued.  Use "" to accept defaults responses.
 
-Note: Calling groovy directly assumes that your environment is setup correctly including the java class path. We use a script called g (for lack of a better name) that sets the appropriate environment and then calls the script.  See below.
-
 ### Setting the environment ###
 
 Calling groovy directly assumes that your environment is setup correctly including the java class path. We use a script called g (for lack of a better name) that sets the appropriate environment and then calls the script.  See below.
@@ -66,6 +64,21 @@ We use a shell script to make sure the environment is set. Here is an example:
 	groovy -version
 	groovy -cp $OCI/jdbc/lib/ojdbc6.jar:$COMMON/*  "$@"
 
+### Deploy ###
+
+The directory where scriptTool is deployed normally contains the following files:
+
+* scripttool.jar
+* commons-csv-1.4.jar
+* javax.mail.jar
+
+The 'g' shell command is what we us to call the scripts.  It sets the $JAVA_HOME, $GROOVY_HOME,
+the location of Oracle Drivers, and sets classpath w/ scripttool and dependencies.
+Edit this script to reflect your environment.  We put this script on the $PATH
+
+show_scripttool_usage - assumes g is on the path.
+
+scripttool-config.groovy - this file contails defaults for your site.  Review and edit as needed.
 
 
 
